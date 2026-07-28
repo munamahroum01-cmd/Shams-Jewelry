@@ -1,0 +1,1265 @@
+﻿
+Hummingbird Motion Graphic for Website Use
+
+Below is a production-ready approach to turn your hummingbird into a natural-looking flying animation with:
+
+Transparent background
+
+Wing flapping without squashing/stretching the bird
+
+Floating flight motion
+
+Website-ready HTML/CSS
+
+Smooth GPU-accelerated animation
+
+Recommended Workflow
+
+Because your uploaded image is a single flattened illustration, the best way to achieve realistic motion is:
+
+Separate the bird into layers:
+
+Left wing
+
+Right wing
+
+Body
+
+Tail
+
+Export each layer as transparent PNG or SVG.
+
+Animate only the wings and body position.
+
+This avoids the
+
+“compressed image”
+
+look and creates true articulated motion.
+
+Folder Structure
+
+/project
+
+  index.html
+
+  style.css
+
+  script.js
+
+  /assets
+
+    body.png
+
+    wing-left.png
+
+    wing-right.png
+
+    tail.png
+
+HTML
+
+&lt;!DOCTYPE
+
+ html
+
+&gt;
+
+&lt;
+
+html
+
+ lang
+
+=
+
+&quot;en&quot;
+
+&gt;
+
+&lt;
+
+head
+
+&gt;
+
+&lt;
+
+meta
+
+ charset
+
+=
+
+&quot;UTF-8&quot;
+
+/&gt;
+
+&lt;
+
+meta
+
+ name
+
+=
+
+&quot;viewport&quot;
+
+ content
+
+=
+
+&quot;width=device-width, initial-scale=1.0&quot;
+
+/&gt;
+
+&lt;
+
+title
+
+&gt;
+
+Hummingbird Motion Graphic
+
+&lt;/
+
+title
+
+&gt;
+
+&lt;
+
+link
+
+ rel
+
+=
+
+&quot;stylesheet&quot;
+
+ href
+
+=
+
+&quot;style.css&quot;
+
+/&gt;
+
+&lt;/
+
+head
+
+&gt;
+
+&lt;
+
+body
+
+&gt;
+
+&lt;
+
+div
+
+ class
+
+=
+
+&quot;scene&quot;
+
+&gt;
+
+&lt;
+
+div
+
+ class
+
+=
+
+&quot;bird&quot;
+
+&gt;
+
+&lt;
+
+img
+
+ src
+
+=
+
+&quot;assets/wing-left.png&quot;
+
+ class
+
+=
+
+&quot;wing left-wing&quot;
+
+ alt
+
+=
+
+&quot;&quot;
+
+/&gt;
+
+&lt;
+
+img
+
+ src
+
+=
+
+&quot;assets/wing-right.png&quot;
+
+ class
+
+=
+
+&quot;wing right-wing&quot;
+
+ alt
+
+=
+
+&quot;&quot;
+
+/&gt;
+
+&lt;
+
+img
+
+ src
+
+=
+
+&quot;assets/tail.png&quot;
+
+ class
+
+=
+
+&quot;tail&quot;
+
+ alt
+
+=
+
+&quot;&quot;
+
+/&gt;
+
+&lt;
+
+img
+
+ src
+
+=
+
+&quot;assets/body.png&quot;
+
+ class
+
+=
+
+&quot;body&quot;
+
+ alt
+
+=
+
+&quot;&quot;
+
+/&gt;
+
+&lt;/
+
+div
+
+&gt;
+
+&lt;/
+
+div
+
+&gt;
+
+&lt;
+
+script
+
+ src
+
+=
+
+&quot;script.js&quot;
+
+&gt;&lt;/
+
+script
+
+&gt;
+
+&lt;/
+
+body
+
+&gt;
+
+&lt;/
+
+html
+
+&gt;
+
+CSS (Natural Flight Animation)
+
+*
+
+ {
+
+margin
+
+:
+
+0
+
+;
+
+padding
+
+:
+
+0
+
+;
+
+box-sizing
+
+:
+
+border-box
+
+;
+
+}
+
+body {
+
+width
+
+:
+
+100
+
+vw
+
+;
+
+height
+
+:
+
+100
+
+vh
+
+;
+
+overflow
+
+:
+
+hidden
+
+;
+
+background
+
+:
+
+transparent
+
+;
+
+}
+
+.scene
+
+ {
+
+width
+
+:
+
+100
+
+%
+
+;
+
+height
+
+:
+
+100
+
+%
+
+;
+
+display
+
+:
+
+flex
+
+;
+
+justify-content
+
+:
+
+center
+
+;
+
+align-items
+
+:
+
+center
+
+;
+
+}
+
+.bird
+
+ {
+
+position
+
+:
+
+relative
+
+;
+
+width
+
+:
+
+420
+
+px
+
+;
+
+height
+
+:
+
+420
+
+px
+
+;
+
+animation
+
+:
+
+floatFlight 4
+
+s
+
+ease-in-out
+
+infinite
+
+;
+
+transform-style
+
+:
+
+preserve-3d
+
+;
+
+will-change
+
+:
+
+transform
+
+;
+
+}
+
+.body
+
+ {
+
+position
+
+:
+
+absolute
+
+;
+
+width
+
+:
+
+100
+
+%
+
+;
+
+z-index
+
+:
+
+5
+
+;
+
+}
+
+.tail
+
+ {
+
+position
+
+:
+
+absolute
+
+;
+
+width
+
+:
+
+100
+
+%
+
+;
+
+z-index
+
+:
+
+2
+
+;
+
+animation
+
+:
+
+tailMotion 2
+
+s
+
+ease-in-out
+
+infinite
+
+;
+
+}
+
+.wing
+
+ {
+
+position
+
+:
+
+absolute
+
+;
+
+width
+
+:
+
+100
+
+%
+
+;
+
+transform-origin
+
+:
+
+center
+
+bottom
+
+;
+
+will-change
+
+:
+
+transform
+
+;
+
+}
+
+.left-wing
+
+ {
+
+z-index
+
+:
+
+1
+
+;
+
+animation
+
+:
+
+flapLeft 0.18
+
+s
+
+ease-in-out
+
+infinite
+
+alternate
+
+;
+
+}
+
+.right-wing
+
+ {
+
+z-index
+
+:
+
+3
+
+;
+
+animation
+
+:
+
+flapRight 0.18
+
+s
+
+ease-in-out
+
+infinite
+
+alternate
+
+;
+
+}
+
+@keyframes
+
+ flapLeft {
+
+0%
+
+ {
+
+transform
+
+:
+
+rotateZ(
+
+-8
+
+deg
+
+)
+
+rotateX(
+
+0
+
+deg
+
+)
+
+;
+
+  }
+
+100%
+
+ {
+
+transform
+
+:
+
+rotateZ(
+
+18
+
+deg
+
+)
+
+rotateX(
+
+60
+
+deg
+
+)
+
+;
+
+  }
+
+}
+
+@keyframes
+
+ flapRight {
+
+0%
+
+ {
+
+transform
+
+:
+
+rotateZ(
+
+8
+
+deg
+
+)
+
+rotateX(
+
+0
+
+deg
+
+)
+
+;
+
+  }
+
+100%
+
+ {
+
+transform
+
+:
+
+rotateZ(
+
+-18
+
+deg
+
+)
+
+rotateX(
+
+-60
+
+deg
+
+)
+
+;
+
+  }
+
+}
+
+@keyframes
+
+ floatFlight {
+
+0%
+
+ {
+
+transform
+
+:
+
+translateY(
+
+0
+
+px
+
+)
+
+translateX(
+
+0
+
+px
+
+)
+
+rotate(
+
+-2
+
+deg
+
+)
+
+;
+
+  }
+
+25%
+
+ {
+
+transform
+
+:
+
+translateY(
+
+-12
+
+px
+
+)
+
+translateX(
+
+6
+
+px
+
+)
+
+rotate(
+
+1
+
+deg
+
+)
+
+;
+
+  }
+
+50%
+
+ {
+
+transform
+
+:
+
+translateY(
+
+-4
+
+px
+
+)
+
+translateX(
+
+12
+
+px
+
+)
+
+rotate(
+
+2
+
+deg
+
+)
+
+;
+
+  }
+
+75%
+
+ {
+
+transform
+
+:
+
+translateY(
+
+-10
+
+px
+
+)
+
+translateX(
+
+4
+
+px
+
+)
+
+rotate(
+
+-1
+
+deg
+
+)
+
+;
+
+  }
+
+100%
+
+ {
+
+transform
+
+:
+
+translateY(
+
+0
+
+px
+
+)
+
+translateX(
+
+0
+
+px
+
+)
+
+rotate(
+
+-2
+
+deg
+
+)
+
+;
+
+  }
+
+}
+
+@keyframes
+
+ tailMotion {
+
+0%
+
+ {
+
+transform
+
+:
+
+rotate(
+
+0
+
+deg
+
+)
+
+;
+
+  }
+
+50%
+
+ {
+
+transform
+
+:
+
+rotate(
+
+2
+
+deg
+
+)
+
+;
+
+  }
+
+100%
+
+ {
+
+transform
+
+:
+
+rotate(
+
+0
+
+deg
+
+)
+
+;
+
+  }
+
+}
+
+Optional JavaScript (Randomized Natural Motion)
+
+const
+
+ bird 
+
+=
+
+document
+
+.
+
+querySelector
+
+(
+
+&#39;.bird&#39;
+
+)
+
+;
+
+setInterval
+
+(() 
+
+=&gt;
+
+ {
+
+const
+
+ randomY 
+
+=
+
+Math
+
+.
+
+random
+
+() 
+
+*
+
+8
+
+-
+
+4
+
+;
+
+const
+
+ randomX 
+
+=
+
+Math
+
+.
+
+random
+
+() 
+
+*
+
+8
+
+-
+
+4
+
+;
+
+  bird
+
+.
+
+style
+
+.
+
+transform
+
++=
+
+` translate(
+
+${
+
+randomX
+
+}
+
+px, 
+
+${
+
+randomY
+
+}
+
+px)`
+
+;
+
+}
+
+,
+
+2000
+
+)
+
+;
+
+Best Option for Premium Motion Graphics
+
+For the smoothest and most realistic web animation:
+
+Use SVG + GSAP
+
+This gives:
+
+Ultra-smooth wing articulation
+
+Tiny file size
+
+Retina sharpness
+
+Easy color editing
+
+Better website performance
+
+Natural hovering behavior
+
+Libraries:
+
+GSAP
+
+Lottie
+
+SVGator
+
+Rive
+
+Recommended Export Settings
+
+PNG Layers
+
+Transparent background
+
+2x resolution
+
+Keep each wing isolated
+
+Avoid shadows baked into body
+
+SVG
+
+Best for websites.
+
+Export from:
+
+Adobe Illustrator
+
+Figma
+
+Affinity Designer
+
+If You Want True Cinematic Motion
+
+You should rig the bird like a puppet:
+
+Wing joints
+
+Tail joints
+
+Body tilt
+
+Feather overlap
+
+Tools:
+
+After Effects + DUIK
+
+Rive
+
+Spine 2D
+
+Blender Grease Pencil
+
+Important
+
+Your current uploaded image is a single merged illustration.
+
+To achieve realistic wing motion without distortion, the wings must be separated into independent transparent layers first.
+
+Once separated, the code above will create a smooth, natural hummingbird hover animation suitable for modern websites.
+
